@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="welcome-screen" class="modal hidden">
+        <div class="modal-content">
+            <h2>FocusFlow</h2>
+            <p>Seni hatırlamam için bilgilerini gir:</p>
+            <input type="text" id="user-name" placeholder="Adın nedir?">
+            <input type="number" id="user-grade" placeholder="Kaçıncı sınıfsın?">
+            <textarea id="user-weak-topics" placeholder="Zayıf olduğun konular (Örn: Fizik, Kimya)"></textarea>
+            <button onclick="saveUserInfo()" class="gold-button-small">Devam Et</button>
+        </div>
+    </div>
+
+    <!-- ZAYIF KONULAR PANELİ -->
+    <div id="weak-panel" class="weak-sidebar hidden">
+        <div class="weak-header">
+            <span>📚 Zayıf Konular</span>
+            <button onclick="toggleWeakPanel()" class="close-weak">×</button>
+        </div>
+        <div class="weak-body">
+            <textarea id="weak-edit-input" placeholder="Zayıf konularını buraya yaz..."></textarea>
+            <button onclick="saveWeakTopics()" class="gold-button-small">Kaydet</button>
+        </div>
+    </div>
+
+    <main class="app-container hidden" id="main-app">
+        <button class="weak-toggle-btn" onclick="toggleWeakPanel()">📚</button>
+        <h1>FocusFlow</h1>
+        <div id="user-greeting" class="greeting"></div>
+        <div class="mode-selection">
+            <button id="btn-ogren" class="mode-btn active">ÖĞREN</button>
+            <button id="btn-beslen" class="mode-btn">BESLEN</button>
+            <button id="btn-eglen" class="mode-btn">EĞLEN</button>
+        </div>
+        <div class="result-box">
+            <button id="main-trigger" class="gold-button">BAŞLAT</button>
+            <p id="suggestion-text">Hazırsan butona bas!</p>
+            <a id="action-link" href="#" target="_blank" class="action-btn hidden">Hadi Yapalım!</a>
+        </div>
+        <button id="settings-toggle" onclick="toggleSettings()">⚙️ Özelleştir</button>
+        <div id="customize-panel" class="hidden">
+            <div class="add-form">
+                <h3>Yeni Görev Ekle</h3>
+                <input type="text" id="task-input" placeholder="Görev metni...">
+                <input type="text" id="link-input" placeholder="Link (Opsiyonel)...">
+                <select id="category-select">
+                    <option value="ogren">Öğren</option>
+                    <option value="beslen">Beslen</option>
+                    <option value="eglen">Eğlen</option>
+                </select>
+                <button onclick="gorevEkle()" class="add-btn">EKLE</button>
+            </div>
+            <div id="task-list-display"></div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
